@@ -1,0 +1,10 @@
+{
+  "name": "battle-arena-relay",
+  "version": "1.4.0",
+  "description": "Serveur relais du duel en ligne de Battle Arena (WebSocket, aucune dépendance)",
+  "main": "ba-relay.js",
+  "scripts": { "start": "node ba-relay.js" },
+  "engines": { "node": ">=14" },
+  "license": "UNLICENSED",
+  "private": true
+}

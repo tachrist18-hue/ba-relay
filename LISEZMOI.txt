@@ -1,0 +1,67 @@
+BATTLE ARENA - SERVEUR RELAIS (duel en ligne)
+=============================================
+
+A QUOI CA SERT
+Le relais est un petit programme qui met deux joueurs en relation avec un code
+de salle et se contente de transmettre leurs touches. Il ne calcule pas le
+combat (c'est chaque jeu qui le fait) : il est donc tres leger, et un
+hebergement gratuit suffit.
+Une seule personne l'heberge ; les joueurs n'installent rien de plus que le jeu.
+
+DANS LE JEU
+Duel en ligne -> "Serveur" -> saisir l'adresse :
+   monserveur.onrender.com        (nom de domaine : le jeu ajoute wss:// tout seul)
+   192.168.1.20:47778             (IP locale ou port : le jeu ajoute ws:// tout seul)
+Un joueur cree la salle et donne le code de 5 lettres ; l'autre choisit
+"Rejoindre une salle". Les deux joueurs doivent avoir les memes fichiers (v1.4.0).
+
+
+OPTION 1 - Gratuit sur Internet (Render.com) : la plus simple pour jouer a distance
+  1. Creer un compte GitHub (github.com), puis un depot PRIVE ou public
+     "ba-relay" et y envoyer les 3 fichiers de ce dossier :
+     ba-relay.js, package.json, LISEZMOI.txt
+     (sur le site : "Add file" > "Upload files").
+  2. Creer un compte sur render.com (connexion avec GitHub possible).
+  3. "New +" > "Web Service" > choisir le depot ba-relay.
+  4. Reglages : Runtime = Node ; Build Command = (laisser vide ou "npm install") ;
+     Start Command = node ba-relay.js ; Instance Type = Free.
+  5. "Create Web Service". Au bout de 1-2 minutes Render donne une adresse du type
+     https://ba-relay-xxxx.onrender.com
+  6. Dans le jeu, saisir : ba-relay-xxxx.onrender.com
+  A SAVOIR (offre gratuite) : le serveur s'endort apres ~15 min sans visiteur.
+  La 1re connexion le reveille et peut prendre 30 a 60 secondes : le jeu
+  affiche "Connexion..." ; reessayer si besoin. Pour le reveiller a l'avance,
+  ouvrir l'adresse dans un navigateur ("Battle Arena relais OK" = pret).
+  Les salles sont en memoire : si le serveur redemarre, elles disparaissent
+  (creer une nouvelle salle).
+
+OPTION 2 - Autres hebergeurs equivalents
+  Railway.app, Fly.io, Koyeb, ou un petit VPS (quelques euros/mois, aucun
+  endormissement). Meme principe : deployer ce dossier, commande de demarrage
+  "node ba-relay.js". Le port est lu dans la variable PORT (fournie par
+  l'hebergeur) ; sinon 47778.
+  Un VPS sans HTTPS : utiliser ws://IP:47778 (le jeu accepte "IP:47778").
+
+OPTION 3 - Chez soi (meme Wi-Fi / meme reseau)
+  Installer Node.js (nodejs.org), ouvrir un terminal dans ce dossier :
+       node ba-relay.js
+  Autre PC du meme reseau : saisir l'adresse IP du PC hote + :47778
+  (ex. 192.168.1.20:47778 ; "ipconfig" donne l'IP). Autoriser Node dans le
+  pare-feu Windows si demande.
+  Ce mode sert aussi a TESTER seul : lancer le jeu deux fois, adresse
+  localhost:47778.
+
+OPTION 4 - Depuis chez soi vers Internet, sans heberger en ligne
+  Beaucoup de box/forfaits mobiles bloquent l'ouverture de ports. Contournement :
+  lancer le relais (option 3) puis un tunnel gratuit, par exemple
+  cloudflared ("cloudflared tunnel --url http://localhost:47778") ou ngrok :
+  ils donnent une adresse https://xxxx.trycloudflare.com a saisir dans le jeu
+  (sans le https://). Il faut que le PC hote reste allume pendant la partie.
+
+VERIFIER QUE LE RELAIS REPOND
+  Ouvrir l'adresse dans un navigateur : "Battle Arena relais OK - salles : 0".
+
+SECURITE / LIMITES
+  Le relais ne stocke rien et ne voit que des touches. Il limite le debit par
+  joueur (anti-flood) et refuse les versions de jeu differentes.
+  Une salle en attente est supprimee au bout de 10 minutes.
